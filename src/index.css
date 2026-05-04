@@ -1,0 +1,69 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --color-primary-50: #fdfaf1;
+  --color-primary-100: #fbf5e2;
+  --color-primary-200: #f7e9c5;
+  --color-primary-300: #f3dda8;
+  --color-primary-400: #efd18b;
+  --color-primary-500: #bc6c25; /* Terracotta */
+  --color-primary-600: #9e5a1f;
+  --color-primary-700: #804819;
+  --color-primary-800: #623613;
+  --color-primary-900: #44240d;
+  
+  --color-sage-50: #f4f6f0;
+  --color-sage-100: #e9ede1;
+  --color-sage-200: #d3dbc3;
+  --color-sage-300: #bdc9a5;
+  --color-sage-400: #a7b787;
+  --color-sage-500: #606c38; /* Sage Green */
+  --color-sage-600: #4d562d;
+  
+  --color-cream: #fefae0;
+}
+
+@layer base {
+  :root {
+    font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    font-weight: 400;
+    color-scheme: light dark;
+    color: #283618;
+    background-color: #fefae0;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-serif {
+    font-family: 'Playfair Display', serif;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background-color: #fefae0;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-8 py-4 bg-sage-500 hover:bg-sage-600 text-cream rounded-full font-bold transition-all duration-300 shadow-lg shadow-sage-200 active:scale-95 inline-flex items-center justify-center;
+  }
+  
+  .card {
+    @apply bg-white/50 backdrop-blur-sm rounded-[2.5rem] p-8 shadow-2xl shadow-sage-100 border border-white/50;
+  }
+  
+  .input-field {
+    @apply w-full px-6 py-4 rounded-2xl border border-sage-200 bg-white/50 focus:border-sage-500 focus:ring-2 focus:ring-sage-100 outline-none transition-all duration-200;
+  }
+
+  .blob {
+    @apply absolute rounded-full filter blur-3xl opacity-20 pointer-events-none;
+  }
+}
